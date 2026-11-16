@@ -1,0 +1,11 @@
+{
+  "name": "brain-dump",
+  "version": "1.0.0",
+  "description": "Turn a dictated summary into a sectioned, fact-checked draft for a script or article.",
+  "repository": "https://github.com/loijilai/skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/brain-dump",
+    "./skills/to-script"
+  ]
+}

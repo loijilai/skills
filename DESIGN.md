@@ -11,8 +11,8 @@ You normally do not invoke these directly; the commands in the
 
 | Skill                                        | Called by                                 | Purpose                                                                  |
 | -------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------ |
-| [`tdd`](skills/tdd/SKILL.md)                 | [`/implement`](skills/implement/SKILL.md) | Runs the red → green loop and keeps tests focused on stable public seams |
-| [`code-review`](skills/code-review/SKILL.md) | [`/implement`](skills/implement/SKILL.md) | Reviews the change separately against repo standards and the ticket/spec |
+| [`tdd`](plugins/loijilai-skills/skills/tdd/SKILL.md)                 | [`/implement`](plugins/loijilai-skills/skills/implement/SKILL.md) | Runs the red → green loop and keeps tests focused on stable public seams |
+| [`code-review`](plugins/loijilai-skills/skills/code-review/SKILL.md) | [`/implement`](plugins/loijilai-skills/skills/implement/SKILL.md) | Reviews the change separately against repo standards and the ticket/spec |
 
 ## Principles
 
@@ -29,24 +29,24 @@ requires:
 
 | You can                                                                | Because                                                                                         |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| skip [`/to-spec`](skills/to-spec/SKILL.md)                             | [`/to-tickets`](skills/to-tickets/SKILL.md) reads the conversation and proposes the slug itself |
-| run [`/code-review`](skills/code-review/SKILL.md) any time             | if no ticket, standards review only                                                             |
-| re-run [`/to-tickets`](skills/to-tickets/SKILL.md) on the same feature | it publishes alongside the tickets already there                                                |
-| [`/implement`](skills/implement/SKILL.md) with no tickets              | a ticket, a spec, and the settled conversation are all valid sources                            |
+| skip [`/to-spec`](plugins/loijilai-skills/skills/to-spec/SKILL.md)                             | [`/to-tickets`](plugins/loijilai-skills/skills/to-tickets/SKILL.md) reads the conversation and proposes the slug itself |
+| run [`/code-review`](plugins/loijilai-skills/skills/code-review/SKILL.md) any time             | if no ticket, standards review only                                                             |
+| re-run [`/to-tickets`](plugins/loijilai-skills/skills/to-tickets/SKILL.md) on the same feature | it publishes alongside the tickets already there                                                |
+| [`/implement`](plugins/loijilai-skills/skills/implement/SKILL.md) with no tickets              | a ticket, a spec, and the settled conversation are all valid sources                            |
 | renumber or retitle tickets freely                                     | the dependency graph lives in each ticket's "Blocked by", not in its identifier                 |
 
 | You cannot                                           | Because                                                                  |
 | ---------------------------------------------------- | ------------------------------------------------------------------------ |
-| skip [`/setup-skills`](skills/setup-skills/SKILL.md) | the skills read `docs/agents/*.md` by path, and nothing else writes them |
+| skip [`/setup-skills`](plugins/loijilai-skills/skills/setup-skills/SKILL.md) | the skills read `docs/agents/*.md` by path, and nothing else writes them |
 | switch tracker without rerunning it                  | the seed is copied, not generated; and nothing migrates published issues |
 
 Other things worth knowing:
 
-- **[`setup-skills`](skills/setup-skills/SKILL.md) appends a `## Language` block to `AGENTS.md`, and writes a
+- **[`setup-skills`](plugins/loijilai-skills/skills/setup-skills/SKILL.md) appends a `## Language` block to `AGENTS.md`, and writes a
   `CLAUDE.md` holding `@AGENTS.md`.** Claude Code reads `CLAUDE.md`, so that one-line import is what puts
   `AGENTS.md` in context — which is why no skill needs a pointer to it. Everything else the skills read is
   `docs/agents/*.md`, by path.
-- **Re-running [`setup-skills`](skills/setup-skills/SKILL.md) replaces the adapter** with the seed version for
+- **Re-running [`setup-skills`](plugins/loijilai-skills/skills/setup-skills/SKILL.md) replaces the adapter** with the seed version for
   whichever tracker you pick. An existing `## Language` block, `@AGENTS.md` import and `CODING_CONVENTION.md`
   are left alone.
 - **The tracker is asked for, never inferred.** A GitHub remote is not an answer, so `setup-skills` puts local
@@ -54,21 +54,21 @@ Other things worth knowing:
   before it writes anything — an unusable tracker would otherwise surface at the first `/to-spec`.
 - **Only GitHub has state.** Local `issues/` is a pile of files written once; open and closed exist only on
   GitHub, and only because you close the issues yourself.
-- **[`implement`](skills/implement/SKILL.md) commits.** Default to current branch. Branch first if that matters.
+- **[`implement`](plugins/loijilai-skills/skills/implement/SKILL.md) commits.** Default to current branch. Branch first if that matters.
 - **One ticket per fresh context window.** Tickets are sized for that.
 
 ## Making it yours
 
 - **Local markdown or GitHub Issues** → answer the tracker question in
-  [`/setup-skills`](skills/setup-skills/SKILL.md); it copies the matching seed
-  ([local](skills/setup-skills/issue-tracker-local.md),
-  [github](skills/setup-skills/issue-tracker-github.md)) to `docs/agents/issue-tracker.md`.
+  [`/setup-skills`](plugins/loijilai-skills/skills/setup-skills/SKILL.md); it copies the matching seed
+  ([local](plugins/loijilai-skills/skills/setup-skills/issue-tracker-local.md),
+  [github](plugins/loijilai-skills/skills/setup-skills/issue-tracker-github.md)) to `docs/agents/issue-tracker.md`.
 - **Any other tracker** → rewrite `docs/agents/issue-tracker.md`, defining the three operations the seeds
   define. That one file is the whole of it; no skill names a tracker.
-- **Different test conventions** → [`tdd/tests.md`](skills/tdd/tests.md) and [`tdd/mocking.md`](skills/tdd/mocking.md) are
+- **Different test conventions** → [`tdd/tests.md`](plugins/loijilai-skills/skills/tdd/tests.md) and [`tdd/mocking.md`](plugins/loijilai-skills/skills/tdd/mocking.md) are
   examples, not rules. Replace them with your language's.
 - **Different review standards** → edit the `CODING_CONVENTION.md` that `setup-skills` wrote.
-  [`code-review`](skills/code-review/SKILL.md) finds it and lets it override the
+  [`code-review`](plugins/loijilai-skills/skills/code-review/SKILL.md) finds it and lets it override the
   built-in smell baseline. There is nothing to configure.
 - **Adding a skill** → if another skill needs to call it, leave
   `disable-model-invocation` off. If only you start it, set it to `true` and pay

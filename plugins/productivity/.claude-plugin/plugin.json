@@ -1,0 +1,11 @@
+{
+  "name": "productivity",
+  "version": "1.0.0",
+  "description": "Standalone helpers for keeping up with the agent and writing up a session.",
+  "repository": "https://github.com/loijilai/skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/wait-what",
+    "./skills/to-article"
+  ]
+}

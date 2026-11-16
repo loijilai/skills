@@ -34,11 +34,11 @@ flowchart LR
 
 | Command                                         | When                                                        | What it writes                                                                                                                                                                                                           |
 | ----------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`/setup-skills`](skills/setup-skills/SKILL.md) | once per repo, before anything else                         | `docs/agents/issue-tracker.md` for the tracker you pick — local `issues/` or GitHub Issues — a `## Language` block in `AGENTS.md`, a `CLAUDE.md` that imports it, and `CODING_CONVENTION.md`; commits only if you say so |
-| [`/grill-me`](skills/grill-me/SKILL.md)         | stress-test a plan or design                                | -                                                                                                                                                                                                                        |
-| [`/to-spec`](skills/to-spec/SKILL.md)           | after /grill-me                                             | a spec, where your tracker keeps them                                                                                                                                                                                    |
-| [`/to-tickets`](skills/to-tickets/SKILL.md)     | after /to-spec                                              | one ticket per vertical slice, each naming what blocks it                                                                                                                                                                |
-| [`/implement`](skills/implement/SKILL.md)       | after /to-tickets, or on a spec or the settled conversation | source, tests, a commit — never the ticket, which stays yours to close                                                                                                                                                   |
+| [`/setup-skills`](plugins/loijilai-skills/skills/setup-skills/SKILL.md) | once per repo, before anything else                         | `docs/agents/issue-tracker.md` for the tracker you pick — local `issues/` or GitHub Issues — a `## Language` block in `AGENTS.md`, a `CLAUDE.md` that imports it, and `CODING_CONVENTION.md`; commits only if you say so |
+| [`/grill-me`](plugins/loijilai-skills/skills/grill-me/SKILL.md)         | stress-test a plan or design                                | -                                                                                                                                                                                                                        |
+| [`/to-spec`](plugins/loijilai-skills/skills/to-spec/SKILL.md)           | after /grill-me                                             | a spec, where your tracker keeps them                                                                                                                                                                                    |
+| [`/to-tickets`](plugins/loijilai-skills/skills/to-tickets/SKILL.md)     | after /to-spec                                              | one ticket per vertical slice, each naming what blocks it                                                                                                                                                                |
+| [`/implement`](plugins/loijilai-skills/skills/implement/SKILL.md)       | after /to-tickets, or on a spec or the settled conversation | source, tests, a commit — never the ticket, which stays yours to close                                                                                                                                                   |
 
 ## Brain dump
 
@@ -47,8 +47,8 @@ scripts and articles. Select the "Brain Dump" group.
 
 | Command                                     | When                                                                                                                      |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [`/brain-dump`](skills/brain-dump/SKILL.md) | a dictated summary transcript to clean up, split into sections, and fact-check before you revise it into a script or post |
-| [`/to-script`](skills/to-script/SKILL.md)   | a draft video script to review for what it changes in the audience, then cut and reorder into `script.md`                 |
+| [`/brain-dump`](plugins/brain-dump/skills/brain-dump/SKILL.md) | a dictated summary transcript to clean up, split into sections, and fact-check before you revise it into a script or post |
+| [`/to-script`](plugins/brain-dump/skills/to-script/SKILL.md)   | a draft video script to review for what it changes in the audience, then cut and reorder into `script.md`                 |
 
 ## Learning
 
@@ -57,13 +57,13 @@ group.
 
 | Command                                       | When                                                                                                                                 |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [`/trace-code`](skills/trace-code/SKILL.md)   | learning how to trace a change and test it by hand until you understand how the code behaves                                         |
-| [`/orient-me`](skills/orient-me/SKILL.md)     | no idea what a question is even asking — the topic it belongs to and why it exists, before any detail                                |
-| [`/teach-me`](skills/teach-me/SKILL.md)       | the minimum core of a concept, taught one step at a time — just enough to answer it in an interview                                  |
-| [`/to-kata`](skills/to-kata/SKILL.md)         | learning from a codebase by rebuilding part of it — one minimal feature to implement, then compare to the original                   |
-| [`/break-it`](skills/break-it/SKILL.md)       | the reply has too much detail to follow — break it into smaller steps, one at a time, and check your restated understanding for gaps |
-| [`/drill-algo`](skills/drill-algo/SKILL.md)   | whiteboard interview practice at a real pace — the interviewer gates your approach, then scores your habits                          |
-| [`/review-algo`](skills/review-algo/SKILL.md) | after /drill-algo — review the problem from the first mistake, one issue at a time                                                   |
+| [`/trace-code`](plugins/learning/skills/trace-code/SKILL.md)   | learning how to trace a change and test it by hand until you understand how the code behaves                                         |
+| [`/orient-me`](plugins/learning/skills/orient-me/SKILL.md)     | no idea what a question is even asking — the topic it belongs to and why it exists, before any detail                                |
+| [`/teach-me`](plugins/learning/skills/teach-me/SKILL.md)       | the minimum core of a concept, taught one step at a time — just enough to answer it in an interview                                  |
+| [`/to-kata`](plugins/learning/skills/to-kata/SKILL.md)         | learning from a codebase by rebuilding part of it — one minimal feature to implement, then compare to the original                   |
+| [`/break-it`](plugins/learning/skills/break-it/SKILL.md)       | the reply has too much detail to follow — break it into smaller steps, one at a time, and check your restated understanding for gaps |
+| [`/drill-algo`](plugins/learning/skills/drill-algo/SKILL.md)   | whiteboard interview practice at a real pace — the interviewer gates your approach, then scores your habits                          |
+| [`/review-algo`](plugins/learning/skills/review-algo/SKILL.md) | after /drill-algo — review the problem from the first mistake, one issue at a time                                                   |
 
 ## Productivity
 
@@ -72,8 +72,8 @@ other. Select the "Productivity" group.
 
 | Command                                     | When                                                                                                             |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| [`/wait-what`](skills/wait-what/SKILL.md)   | lost the thread of what the agent is doing — a short, plain-language re-pitch of the context and where it got to |
-| [`/to-article`](skills/to-article/SKILL.md) | a discussion session or a rough draft ready to become a readable article                                         |
+| [`/wait-what`](plugins/productivity/skills/wait-what/SKILL.md)   | lost the thread of what the agent is doing — a short, plain-language re-pitch of the context and where it got to |
+| [`/to-article`](plugins/productivity/skills/to-article/SKILL.md) | a discussion session or a rough draft ready to become a readable article                                         |
 
 ## Design
 

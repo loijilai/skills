@@ -1,0 +1,16 @@
+{
+  "name": "learning",
+  "version": "1.0.0",
+  "description": "Learn a concept or a piece of code by working it out yourself.",
+  "repository": "https://github.com/loijilai/skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/trace-code",
+    "./skills/orient-me",
+    "./skills/teach-me",
+    "./skills/to-kata",
+    "./skills/break-it",
+    "./skills/drill-algo",
+    "./skills/review-algo"
+  ]
+}
