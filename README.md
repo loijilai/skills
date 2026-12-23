@@ -74,6 +74,7 @@ other. Select the "Productivity" group.
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | [`/wait-what`](plugins/productivity/skills/wait-what/SKILL.md)   | lost the thread of what the agent is doing — a short, plain-language re-pitch of the context and where it got to |
 | [`/to-article`](plugins/productivity/skills/to-article/SKILL.md) | a discussion session or a rough draft ready to become a readable article                                         |
+| [`/my-slide-style`](plugins/productivity/skills/my-slide-style/SKILL.md) | making or editing slides — loads my visual style and preferences as background context |
 
 ## Design
 

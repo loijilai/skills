@@ -6,6 +6,7 @@
   "license": "MIT",
   "skills": [
     "./skills/wait-what",
-    "./skills/to-article"
+    "./skills/to-article",
+    "./skills/my-slide-style"
   ]
 }

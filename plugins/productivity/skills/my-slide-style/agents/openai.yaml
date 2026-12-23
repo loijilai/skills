@@ -1,0 +1,5 @@
+interface:
+  display_name: "My Slide Style"
+  short_description: "My visual style and preferences for making or editing slides, as background context"
+policy:
+  allow_implicit_invocation: false
